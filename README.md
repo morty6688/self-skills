@@ -4,3 +4,4 @@
 - windows-new-pc-setup：Windows新电脑安装配置脚本（先指定个人note路径）
 - okabe-light-palette：基于原神角色的一个图表配色风格
 - book-style：统一 Markdown 书籍章节的术语、图表、注释、公式与双向链接
+- neat-reader-enhancement：检查、应用或还原 Neat Reader 的 EPUB 正文与目录配色
