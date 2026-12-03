@@ -1,0 +1,101 @@
+# 生成时将策略占位符替换为已核实的现有名称。
+rule-providers:
+  mihomo-private-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs
+    path: ./rulesets/mihomo-routing/private-domain.mrs
+    interval: 86400
+  mihomo-private-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs
+    path: ./rulesets/mihomo-routing/private-ip.mrs
+    interval: 86400
+  mihomo-ads:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs
+    path: ./rulesets/mihomo-routing/ads.mrs
+    interval: 86400
+  mihomo-futu:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/proxyBug/tigertrade-moomoo-rules/main/rule/Clash/Moomoo.yaml
+    path: ./rulesets/mihomo-routing/futu.yaml
+    interval: 86400
+  mihomo-ai:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs
+    path: ./rulesets/mihomo-routing/ai.mrs
+    interval: 86400
+  mihomo-github:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs
+    path: ./rulesets/mihomo-routing/github.mrs
+    interval: 86400
+  mihomo-steam-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam@cn.mrs
+    path: ./rulesets/mihomo-routing/steam-cn.mrs
+    interval: 86400
+  mihomo-steam:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam.mrs
+    path: ./rulesets/mihomo-routing/steam.mrs
+    interval: 86400
+  mihomo-overseas-entertainment:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-entertainment.mrs
+    path: ./rulesets/mihomo-routing/overseas-entertainment.mrs
+    interval: 86400
+  mihomo-global-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs
+    path: ./rulesets/mihomo-routing/global-domain.mrs
+    interval: 86400
+  mihomo-cn-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
+    path: ./rulesets/mihomo-routing/cn-domain.mrs
+    interval: 86400
+  mihomo-cn-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs
+    path: ./rulesets/mihomo-routing/cn-ip.mrs
+    interval: 86400
+
+rules:
+  - RULE-SET,mihomo-private-domain,DIRECT
+  - RULE-SET,mihomo-private-ip,DIRECT,no-resolve
+  - RULE-SET,mihomo-ads,REJECT
+  - RULE-SET,mihomo-futu,__PROXY_GROUP__
+  - RULE-SET,mihomo-steam-cn,DIRECT
+  - RULE-SET,mihomo-ai,__PROXY_GROUP__
+  - RULE-SET,mihomo-github,__PROXY_GROUP__
+  - RULE-SET,mihomo-steam,__PROXY_GROUP__
+  - RULE-SET,mihomo-overseas-entertainment,__PROXY_GROUP__
+  - RULE-SET,mihomo-global-domain,__PROXY_GROUP__
+  - RULE-SET,mihomo-cn-domain,DIRECT
+  - RULE-SET,mihomo-cn-ip,DIRECT,no-resolve
+  - MATCH,__MATCH_POLICY__
