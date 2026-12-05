@@ -1,4 +1,5 @@
 import argparse
+import json
 import re
 from pathlib import Path
 
@@ -39,7 +40,7 @@ def rule_field(value):
 def process_name(value):
     rule_field(value)
     if "/" in value or "\\" in value:
-        raise argparse.ArgumentTypeError("expected the exact executable name without its path")
+        raise argparse.ArgumentTypeError("expected an executable name or Android package name without a path")
     return value
 
 
@@ -70,11 +71,26 @@ def argument_parser():
         command.add_argument("--process-name", type=process_name)
         command.add_argument("--output", required=True, type=Path)
     full.add_argument("--match-policy", required=True, type=rule_field)
+    full.add_argument("--format", choices=("yaml", "flclash-js"), default="yaml")
     for command in (full, provider):
         command.add_argument("--download-via", type=rule_field)
     inline.add_argument("--source", required=True, type=Path, help="local upstream Moomoo.yaml")
     inline.add_argument("--format", choices=("text", "yaml"), default="text")
     return parser
+
+
+def render_flclash_script(config, proxy_group):
+    return f"""function main(config) {{
+  const requiredGroup = {json.dumps(proxy_group)};
+  if (!(config["proxy-groups"] || []).some(function(group) {{ return group.name === requiredGroup; }})) {{
+    throw new Error("The configured proxy group is missing from this subscription.");
+  }}
+  const providers = {json.dumps(config["rule-providers"], indent=2)};
+  config["rule-providers"] = Object.assign({{}}, config["rule-providers"] || {{}}, providers);
+  config.rules = {json.dumps(config["rules"], indent=2)};
+  return config;
+}}
+"""
 
 
 def render(args):
@@ -106,6 +122,8 @@ def render(args):
     if args.download_via:
         for provider in config["rule-providers"].values():
             provider["proxy"] = args.download_via
+    if args.mode == "full" and args.format == "flclash-js":
+        return render_flclash_script(config, args.proxy_group)
     return yaml.safe_dump(config, allow_unicode=True, sort_keys=False)
 
 

@@ -18,6 +18,8 @@ python scripts/render_rules.py futu-provider --proxy-group "已核实的代理�
 python scripts/render_rules.py futu-inline --proxy-group "已核实的代理组" --process-name FTNN.exe --source Moomoo.yaml --output futu-rules.txt
 ```
 
+在 Android 上把 `--process-name` 的参数换成设备上核实的包名。富途牛牛实测为 `cn.futu.trader`。飞鸟手机端可以在批量编辑器内选择规则类型和策略组，步骤见 [Android 导入流程](android.md)。
+
 ## Windows 桌面纯 IP 连接
 
 先从实际进程或安装目录核对可执行文件名。已验证的富途 Windows 主进程是 `FTNN.exe`，可添加 `PROCESS-NAME,FTNN.exe,<现有代理组>`。Mihomo 的进程匹配需可用，若设置为 `off` 则只有域名部分能生效。已有纯 IP 连接可能命中中国 IP 直连，放置进程规则时务必在该条规则之前。 [Mihomo 进程匹配](https://wiki.metacubex.one/config/rules/#process-name)

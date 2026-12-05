@@ -1,5 +1,7 @@
 # 客户端导入路径
 
+在手机上配置 FlClash 或飞鸟极速版时，使用 [Android 导入流程](android.md)。客户端名称相同也应按平台选择配置入口。
+
 ## Clash Verge Rev
 
 - 订阅级「扩展覆写配置」接受 YAML。当前文档规定 `rules` 列表整体替换，`rule-providers` 映射按键合并。完整版适合在这里应用。已有规则要保留时，把新增项与现有列表合成后再写入，或使用前置规则编辑器及专门的 provider 覆写。 [官方扩展配置说明](https://www.clashverge.dev/guide/extend.html)
