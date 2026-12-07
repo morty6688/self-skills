@@ -1,6 +1,6 @@
 ---
 name: mihomo-rule-import
-description: 为基于 Clash Meta（Mihomo）的客户端生成、导入或核验分流规则，包含 Windows 和 Android 的导入路径。适用于为只有兜底规则的订阅补齐整套分流，或在已有规则的订阅中仅追加富途牛牛 / Moomoo 的域名与进程或包名规则。
+description: 为基于 Clash Meta（Mihomo）的客户端生成、导入或核验分流规则，包含 Windows 和 Android 的导入路径。适用于为只有兜底规则的订阅补齐整套分流，或在已有规则的订阅中仅追加富途牛牛 / Moomoo 的域名与进程或包名规则，也适用于排查直连网站加载缓慢时的 DNS 问题。
 ---
 
 # Clash Meta / Mihomo 分流规则导入
@@ -21,6 +21,8 @@ description: 为基于 Clash Meta（Mihomo）的客户端生成、导入或核�
 4. 检查客户端合并后的规则位置、策略引用、规则集条目数和原有兜底。保留节点、订阅链接、代理组及无关的 DNS、监听端口和 TUN 设置。可回滚的本地备份只需覆盖实际改动的配置范围，避免复制含凭据的完整订阅。
 
 使用 USB 调试配置 Android 客户端时，按 [Android 导入流程](references/android.md) 核对设备、客户端入口和实际包名。
+
+排查 Clash Verge Rev 中已命中 `DIRECT` 的网站加载缓慢时，参照 [直连 DNS 排查](references/clients.md#国内网站直连的-dns-排查) 做连接对照，再按实测为当前订阅配置直连专用 DNS。
 
 ## 验证生效
 
