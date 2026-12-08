@@ -10,6 +10,7 @@
 - [book-style](skills/book-style/) 统一 Markdown 书籍章节的术语、图表、注释、公式与双向链接
 - [neat-reader-enhancement](skills/neat-reader-enhancement/) 检查、应用或还原 Neat Reader 的 EPUB 正文与目录配色
 - [mihomo-rule-import](skills/mihomo-rule-import/) 为 Mihomo 客户端导入整套分流，或仅追加富途牛牛规则
+- [gkd-setup](skills/gkd-setup/) 配置 Android GKD 的无障碍服务、导入开屏广告规则并做真机核验
 
 ## 全局 Codex 指令
 

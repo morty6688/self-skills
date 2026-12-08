@@ -1,0 +1,4 @@
+interface:
+  display_name: "GKD 配置与规则导入"
+  short_description: "配置安卓 GKD 的无障碍服务、导入规则订阅并用真机核验"
+  default_prompt: "使用 $gkd-setup 在已连接的安卓手机上配置 GKD、导入开屏广告规则并核验触发记录。"
