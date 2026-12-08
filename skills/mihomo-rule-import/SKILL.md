@@ -22,7 +22,7 @@ description: 为基于 Clash Meta（Mihomo）的客户端生成、导入或核�
 
 使用 USB 调试配置 Android 客户端时，按 [Android 导入流程](references/android.md) 核对设备、客户端入口和实际包名。
 
-排查 Clash Verge Rev 中已命中 `DIRECT` 的网站加载缓慢时，参照 [直连 DNS 排查](references/clients.md#国内网站直连的-dns-排查) 做连接对照，再按实测为当前订阅配置直连专用 DNS。
+排查已命中 `DIRECT` 的网站加载缓慢时，参照 [直连 DNS 排查](references/clients.md#国内网站直连的-dns-排查) 做连接对照，再按客户端配置直连 DNS。Android 的应用步骤见 [FlClash 订阅专用直连 DNS](references/android.md#flclash-订阅专用直连-dns)。
 
 ## 验证生效
 
